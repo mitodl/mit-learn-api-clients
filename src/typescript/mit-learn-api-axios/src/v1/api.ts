@@ -18880,7 +18880,7 @@ export const WebhooksApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * Webhook handler for the OL Data Platform\'s \"these views were rebuilt\" message. It queues a full run of each catalog sync that reads one of them, so a change reaches MIT Learn without waiting for the sync\'s daily run.  A 200 says the syncs were queued, not that anything was loaded: each sync checks ownership when it runs, and does nothing until the warehouse owns its source. A view no sync reads is skipped and named in the response, so that one bad name can\'t reject the rest of a batch.
+         * Webhook handler for the OL Data Platform\'s \"these views were rebuilt\" message. It queues a full run of each warehouse sync that reads one of them, so a change reaches MIT Learn without waiting for the sync\'s daily run.  A 200 says the syncs were queued, not that anything was loaded: each sync checks ownership when it runs, and does nothing until the warehouse owns its source. A view no sync reads is skipped and named in the response, so that one bad name can\'t reject the rest of a batch.
          * @param {WarehouseViewsWebhookRequestRequest} WarehouseViewsWebhookRequestRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -18987,7 +18987,7 @@ export const WebhooksApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * Webhook handler for the OL Data Platform\'s \"these views were rebuilt\" message. It queues a full run of each catalog sync that reads one of them, so a change reaches MIT Learn without waiting for the sync\'s daily run.  A 200 says the syncs were queued, not that anything was loaded: each sync checks ownership when it runs, and does nothing until the warehouse owns its source. A view no sync reads is skipped and named in the response, so that one bad name can\'t reject the rest of a batch.
+         * Webhook handler for the OL Data Platform\'s \"these views were rebuilt\" message. It queues a full run of each warehouse sync that reads one of them, so a change reaches MIT Learn without waiting for the sync\'s daily run.  A 200 says the syncs were queued, not that anything was loaded: each sync checks ownership when it runs, and does nothing until the warehouse owns its source. A view no sync reads is skipped and named in the response, so that one bad name can\'t reject the rest of a batch.
          * @param {WarehouseViewsWebhookRequestRequest} WarehouseViewsWebhookRequestRequest 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -19053,7 +19053,7 @@ export const WebhooksApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.webhooksOvsVideosCreate(requestParameters.OVSVideoWebhookRequestRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * Webhook handler for the OL Data Platform\'s \"these views were rebuilt\" message. It queues a full run of each catalog sync that reads one of them, so a change reaches MIT Learn without waiting for the sync\'s daily run.  A 200 says the syncs were queued, not that anything was loaded: each sync checks ownership when it runs, and does nothing until the warehouse owns its source. A view no sync reads is skipped and named in the response, so that one bad name can\'t reject the rest of a batch.
+         * Webhook handler for the OL Data Platform\'s \"these views were rebuilt\" message. It queues a full run of each warehouse sync that reads one of them, so a change reaches MIT Learn without waiting for the sync\'s daily run.  A 200 says the syncs were queued, not that anything was loaded: each sync checks ownership when it runs, and does nothing until the warehouse owns its source. A view no sync reads is skipped and named in the response, so that one bad name can\'t reject the rest of a batch.
          * @param {WebhooksApiWebhooksWarehouseViewsRebuiltCreateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -19172,7 +19172,7 @@ export class WebhooksApi extends BaseAPI {
     }
 
     /**
-     * Webhook handler for the OL Data Platform\'s \"these views were rebuilt\" message. It queues a full run of each catalog sync that reads one of them, so a change reaches MIT Learn without waiting for the sync\'s daily run.  A 200 says the syncs were queued, not that anything was loaded: each sync checks ownership when it runs, and does nothing until the warehouse owns its source. A view no sync reads is skipped and named in the response, so that one bad name can\'t reject the rest of a batch.
+     * Webhook handler for the OL Data Platform\'s \"these views were rebuilt\" message. It queues a full run of each warehouse sync that reads one of them, so a change reaches MIT Learn without waiting for the sync\'s daily run.  A 200 says the syncs were queued, not that anything was loaded: each sync checks ownership when it runs, and does nothing until the warehouse owns its source. A view no sync reads is skipped and named in the response, so that one bad name can\'t reject the rest of a batch.
      * @param {WebhooksApiWebhooksWarehouseViewsRebuiltCreateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}

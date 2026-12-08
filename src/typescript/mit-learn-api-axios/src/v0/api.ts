@@ -5224,7 +5224,7 @@ export const VectorContentFilesSearchApiAxiosParamCreator = function (configurat
          * @param {string} [collection_name] Manually specify the name of the Qdrant collection to query
          * @param {Array<string>} [edx_module_id] The edX module id of the content file
          * @param {Array<string>} [file_extension] The extension of the content file. 
-         * @param {string} [group_by] The attribute to group results by
+         * @param {VectorContentFilesSearchRetrieveGroupByEnum} [group_by] The attribute to group results by  * &#x60;key&#x60; - key * &#x60;title&#x60; - title * &#x60;file_extension&#x60; - file_extension * &#x60;run_readable_id&#x60; - run_readable_id * &#x60;resource_readable_id&#x60; - resource_readable_id * &#x60;edx_module_id&#x60; - edx_module_id * &#x60;url&#x60; - url
          * @param {number} [group_size] The number of chunks in each group. Only relevant when group_by is used
          * @param {boolean} [hybrid_search] Whether to use a hybrid search
          * @param {Array<string>} [key] The filename of the content file
@@ -5240,7 +5240,7 @@ export const VectorContentFilesSearchApiAxiosParamCreator = function (configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        vectorContentFilesSearchRetrieve: async (aggregations?: Array<VectorContentFilesSearchRetrieveAggregationsEnum>, collection_name?: string, edx_module_id?: Array<string>, file_extension?: Array<string>, group_by?: string, group_size?: number, hybrid_search?: boolean, key?: Array<string>, limit?: number, offered_by?: Array<string>, offset?: number, platform?: Array<string>, q?: string, resource_readable_id?: Array<string>, run_readable_id?: Array<string>, title__isnull?: boolean | null, url__isnull?: boolean | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        vectorContentFilesSearchRetrieve: async (aggregations?: Array<VectorContentFilesSearchRetrieveAggregationsEnum>, collection_name?: string, edx_module_id?: Array<string>, file_extension?: Array<string>, group_by?: VectorContentFilesSearchRetrieveGroupByEnum, group_size?: number, hybrid_search?: boolean, key?: Array<string>, limit?: number, offered_by?: Array<string>, offset?: number, platform?: Array<string>, q?: string, resource_readable_id?: Array<string>, run_readable_id?: Array<string>, title__isnull?: boolean | null, url__isnull?: boolean | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/v0/vector_content_files_search/`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5348,7 +5348,7 @@ export const VectorContentFilesSearchApiFp = function(configuration?: Configurat
          * @param {string} [collection_name] Manually specify the name of the Qdrant collection to query
          * @param {Array<string>} [edx_module_id] The edX module id of the content file
          * @param {Array<string>} [file_extension] The extension of the content file. 
-         * @param {string} [group_by] The attribute to group results by
+         * @param {VectorContentFilesSearchRetrieveGroupByEnum} [group_by] The attribute to group results by  * &#x60;key&#x60; - key * &#x60;title&#x60; - title * &#x60;file_extension&#x60; - file_extension * &#x60;run_readable_id&#x60; - run_readable_id * &#x60;resource_readable_id&#x60; - resource_readable_id * &#x60;edx_module_id&#x60; - edx_module_id * &#x60;url&#x60; - url
          * @param {number} [group_size] The number of chunks in each group. Only relevant when group_by is used
          * @param {boolean} [hybrid_search] Whether to use a hybrid search
          * @param {Array<string>} [key] The filename of the content file
@@ -5364,7 +5364,7 @@ export const VectorContentFilesSearchApiFp = function(configuration?: Configurat
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async vectorContentFilesSearchRetrieve(aggregations?: Array<VectorContentFilesSearchRetrieveAggregationsEnum>, collection_name?: string, edx_module_id?: Array<string>, file_extension?: Array<string>, group_by?: string, group_size?: number, hybrid_search?: boolean, key?: Array<string>, limit?: number, offered_by?: Array<string>, offset?: number, platform?: Array<string>, q?: string, resource_readable_id?: Array<string>, run_readable_id?: Array<string>, title__isnull?: boolean | null, url__isnull?: boolean | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ContentFileVectorSearchResponse>> {
+        async vectorContentFilesSearchRetrieve(aggregations?: Array<VectorContentFilesSearchRetrieveAggregationsEnum>, collection_name?: string, edx_module_id?: Array<string>, file_extension?: Array<string>, group_by?: VectorContentFilesSearchRetrieveGroupByEnum, group_size?: number, hybrid_search?: boolean, key?: Array<string>, limit?: number, offered_by?: Array<string>, offset?: number, platform?: Array<string>, q?: string, resource_readable_id?: Array<string>, run_readable_id?: Array<string>, title__isnull?: boolean | null, url__isnull?: boolean | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<ContentFileVectorSearchResponse>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.vectorContentFilesSearchRetrieve(aggregations, collection_name, edx_module_id, file_extension, group_by, group_size, hybrid_search, key, limit, offered_by, offset, platform, q, resource_readable_id, run_readable_id, title__isnull, url__isnull, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['VectorContentFilesSearchApi.vectorContentFilesSearchRetrieve']?.[localVarOperationServerIndex]?.url;
@@ -5417,9 +5417,9 @@ export interface VectorContentFilesSearchApiVectorContentFilesSearchRetrieveRequ
     readonly file_extension?: Array<string>
 
     /**
-     * The attribute to group results by
+     * The attribute to group results by  * &#x60;key&#x60; - key * &#x60;title&#x60; - title * &#x60;file_extension&#x60; - file_extension * &#x60;run_readable_id&#x60; - run_readable_id * &#x60;resource_readable_id&#x60; - resource_readable_id * &#x60;edx_module_id&#x60; - edx_module_id * &#x60;url&#x60; - url
      */
-    readonly group_by?: string
+    readonly group_by?: VectorContentFilesSearchRetrieveGroupByEnum
 
     /**
      * The number of chunks in each group. Only relevant when group_by is used
@@ -5519,6 +5519,16 @@ export const VectorContentFilesSearchRetrieveAggregationsEnum = {
     Checksum: 'checksum',
 } as const;
 export type VectorContentFilesSearchRetrieveAggregationsEnum = typeof VectorContentFilesSearchRetrieveAggregationsEnum[keyof typeof VectorContentFilesSearchRetrieveAggregationsEnum];
+export const VectorContentFilesSearchRetrieveGroupByEnum = {
+    Key: 'key',
+    Title: 'title',
+    FileExtension: 'file_extension',
+    RunReadableId: 'run_readable_id',
+    ResourceReadableId: 'resource_readable_id',
+    EdxModuleId: 'edx_module_id',
+    Url: 'url',
+} as const;
+export type VectorContentFilesSearchRetrieveGroupByEnum = typeof VectorContentFilesSearchRetrieveGroupByEnum[keyof typeof VectorContentFilesSearchRetrieveGroupByEnum];
 
 
 /**
