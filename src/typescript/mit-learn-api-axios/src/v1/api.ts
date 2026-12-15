@@ -802,6 +802,16 @@ export interface ExtractedContentFilesCourseRequest {
 export interface ExtractedContentFilesWebhookRequestRequest {
     'courses': Array<ExtractedContentFilesCourseRequest>;
 }
+/**
+ * A featured list: the resource list behind it, and the ids of the list\'s published resources, in the list\'s order.
+ */
+export interface FeaturedList {
+    'slug': string;
+    'resource_list_id': number;
+    'title': string;
+    'description': string;
+    'resource_ids': Array<number>;
+}
 export interface HubspotCollectionResponseFormDefinitionBaseForwardPaging {
     'paging'?: HubspotCollectionResponseFormDefinitionBaseForwardPagingPaging;
     'results'?: Array<HubspotCollectionResponseFormDefinitionBaseForwardPagingResultItem>;
@@ -1902,6 +1912,12 @@ export interface PaginatedCourseResourceList {
     'next'?: string | null;
     'previous'?: string | null;
     'results': Array<CourseResource>;
+}
+export interface PaginatedFeaturedListList {
+    'count': number;
+    'next'?: string | null;
+    'previous'?: string | null;
+    'results': Array<FeaturedList>;
 }
 export interface PaginatedLearningPathRelationshipList {
     'count': number;
@@ -6673,6 +6689,215 @@ export const FeaturedListSortbyEnum = {
     Views2: 'views',
 } as const;
 export type FeaturedListSortbyEnum = typeof FeaturedListSortbyEnum[keyof typeof FeaturedListSortbyEnum];
+
+
+/**
+ * FeaturedListsApi - axios parameter creator
+ */
+export const FeaturedListsApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * Get the featured lists, each with the ids of its published resources in order. A slot with no list is left out.
+         * @summary List
+         * @param {number} [limit] Number of results to return per page.
+         * @param {number} [offset] The initial index from which to return the results.
+         * @param {Array<string>} [slug] Featured list slug
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        featuredListsList: async (limit?: number, offset?: number, slug?: Array<string>, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/api/v1/featured_lists/`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (offset !== undefined) {
+                localVarQueryParameter['offset'] = offset;
+            }
+
+            if (slug) {
+                localVarQueryParameter['slug'] = slug;
+            }
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * Get one featured list by slug; 404 if its slot has no list
+         * @summary Retrieve
+         * @param {string} slug 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        featuredListsRetrieve: async (slug: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'slug' is not null or undefined
+            assertParamExists('featuredListsRetrieve', 'slug', slug)
+            const localVarPath = `/api/v1/featured_lists/{slug}/`
+                .replace('{slug}', encodeURIComponent(String(slug)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            localVarHeaderParameter['Accept'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * FeaturedListsApi - functional programming interface
+ */
+export const FeaturedListsApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = FeaturedListsApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * Get the featured lists, each with the ids of its published resources in order. A slot with no list is left out.
+         * @summary List
+         * @param {number} [limit] Number of results to return per page.
+         * @param {number} [offset] The initial index from which to return the results.
+         * @param {Array<string>} [slug] Featured list slug
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async featuredListsList(limit?: number, offset?: number, slug?: Array<string>, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PaginatedFeaturedListList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.featuredListsList(limit, offset, slug, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FeaturedListsApi.featuredListsList']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * Get one featured list by slug; 404 if its slot has no list
+         * @summary Retrieve
+         * @param {string} slug 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async featuredListsRetrieve(slug: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<FeaturedList>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.featuredListsRetrieve(slug, options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['FeaturedListsApi.featuredListsRetrieve']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+    }
+};
+
+/**
+ * FeaturedListsApi - factory interface
+ */
+export const FeaturedListsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = FeaturedListsApiFp(configuration)
+    return {
+        /**
+         * Get the featured lists, each with the ids of its published resources in order. A slot with no list is left out.
+         * @summary List
+         * @param {FeaturedListsApiFeaturedListsListRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        featuredListsList(requestParameters: FeaturedListsApiFeaturedListsListRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<PaginatedFeaturedListList> {
+            return localVarFp.featuredListsList(requestParameters.limit, requestParameters.offset, requestParameters.slug, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * Get one featured list by slug; 404 if its slot has no list
+         * @summary Retrieve
+         * @param {FeaturedListsApiFeaturedListsRetrieveRequest} requestParameters Request parameters.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        featuredListsRetrieve(requestParameters: FeaturedListsApiFeaturedListsRetrieveRequest, options?: RawAxiosRequestConfig): AxiosPromise<FeaturedList> {
+            return localVarFp.featuredListsRetrieve(requestParameters.slug, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * Request parameters for featuredListsList operation in FeaturedListsApi.
+ */
+export interface FeaturedListsApiFeaturedListsListRequest {
+    /**
+     * Number of results to return per page.
+     */
+    readonly limit?: number
+
+    /**
+     * The initial index from which to return the results.
+     */
+    readonly offset?: number
+
+    /**
+     * Featured list slug
+     */
+    readonly slug?: Array<string>
+}
+
+/**
+ * Request parameters for featuredListsRetrieve operation in FeaturedListsApi.
+ */
+export interface FeaturedListsApiFeaturedListsRetrieveRequest {
+    readonly slug: string
+}
+
+/**
+ * FeaturedListsApi - object-oriented interface
+ */
+export class FeaturedListsApi extends BaseAPI {
+    /**
+     * Get the featured lists, each with the ids of its published resources in order. A slot with no list is left out.
+     * @summary List
+     * @param {FeaturedListsApiFeaturedListsListRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public featuredListsList(requestParameters: FeaturedListsApiFeaturedListsListRequest = {}, options?: RawAxiosRequestConfig) {
+        return FeaturedListsApiFp(this.configuration).featuredListsList(requestParameters.limit, requestParameters.offset, requestParameters.slug, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * Get one featured list by slug; 404 if its slot has no list
+     * @summary Retrieve
+     * @param {FeaturedListsApiFeaturedListsRetrieveRequest} requestParameters Request parameters.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     */
+    public featuredListsRetrieve(requestParameters: FeaturedListsApiFeaturedListsRetrieveRequest, options?: RawAxiosRequestConfig) {
+        return FeaturedListsApiFp(this.configuration).featuredListsRetrieve(requestParameters.slug, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
 
 
 /**
