@@ -44,6 +44,7 @@ export interface Attestation {
      * Get the cover image URL
      */
     'cover': string | null;
+    'resource': AttestationResource | null;
     'created_on': string;
     'updated_on': string;
     /**
@@ -67,6 +68,15 @@ export interface Attestation {
      */
     'publish_date'?: string | null;
     /**
+     * Where the attestant is from, shown after their name
+     */
+    'location'?: string;
+    /**
+     * A short summary of the attestant\'s story
+     */
+    'summary'?: string;
+    'story_url'?: AttestationStoryUrl;
+    /**
      * Channels that the testimonial belongs to
      */
     'channels'?: Array<number>;
@@ -75,6 +85,68 @@ export interface Attestation {
      */
     'offerors'?: Array<string>;
 }
+/**
+ * A resource linked from a learner story.
+ */
+export interface AttestationResource {
+    'id': number;
+    'title': string;
+    'resource_type': AttestationResourceResourceTypeEnum;
+    /**
+     * The resource\'s own page on Learn, or null if it has none
+     */
+    'page_url': string | null;
+}
+
+
+/**
+ * * `course` - Course * `program` - Program * `learning_path` - Learning Path * `podcast` - Podcast * `podcast_episode` - Podcast Episode * `video` - Video * `video_playlist` - Video Playlist * `document` - Document
+ */
+
+export const AttestationResourceResourceTypeEnum = {
+    /**
+    * Course
+    */
+    Course: 'course',
+    /**
+    * Program
+    */
+    Program: 'program',
+    /**
+    * Learning Path
+    */
+    LearningPath: 'learning_path',
+    /**
+    * Podcast
+    */
+    Podcast: 'podcast',
+    /**
+    * Podcast Episode
+    */
+    PodcastEpisode: 'podcast_episode',
+    /**
+    * Video
+    */
+    Video: 'video',
+    /**
+    * Video Playlist
+    */
+    VideoPlaylist: 'video_playlist',
+    /**
+    * Document
+    */
+    Document: 'document',
+} as const;
+
+export type AttestationResourceResourceTypeEnum = typeof AttestationResourceResourceTypeEnum[keyof typeof AttestationResourceResourceTypeEnum];
+
+
+/**
+ * @type AttestationStoryUrl
+ * The attestant\'s full story. Leave blank to hide the link.
+ */
+export type AttestationStoryUrl = string;
+
 /**
  * * `dated` - Dated * `anytime` - Anytime
  */
@@ -409,7 +481,6 @@ export interface CourseResource {
     'resource_type_group': ResourceTypeGroupEnum;
     'format': Array<CourseResourceFormatInner>;
     'pace': Array<CourseResourcePaceInner>;
-    'children': LearningResourceRelationshipChildField | null;
     /**
      * Return the best run id for the resource, if it has runs
      */
@@ -737,7 +808,6 @@ export interface DocumentResource {
     'resource_type_group': ResourceTypeGroupEnum;
     'format': Array<CourseResourceFormatInner>;
     'pace': Array<CourseResourcePaceInner>;
-    'children': LearningResourceRelationshipChildField | null;
     /**
      * Return the best run id for the resource, if it has runs
      */
@@ -957,7 +1027,6 @@ export interface LearningPathResource {
     'resource_type_group': ResourceTypeGroupEnum;
     'format': Array<CourseResourceFormatInner>;
     'pace': Array<CourseResourcePaceInner>;
-    'children': LearningResourceRelationshipChildField | null;
     /**
      * Return the best run id for the resource, if it has runs
      */
@@ -1103,18 +1172,6 @@ export interface LearningResourcePrice {
     'amount': string;
     'currency': string;
 }
-/**
- * Serializer field for the LearningResourceRelationship model that uses the LearningResourceSerializer to serialize the child resources
- */
-export interface LearningResourceRelationshipChildField {
-    'child': number;
-    'position'?: number;
-    'relation_type'?: RelationTypeEnum;
-    'title': string;
-    'readable_id': string;
-}
-
-
 /**
  * Serializer for the LearningResourceRun model
  */
@@ -1499,7 +1556,6 @@ export interface PodcastEpisodeResource {
     'resource_type_group': ResourceTypeGroupEnum;
     'format': Array<CourseResourceFormatInner>;
     'pace': Array<CourseResourcePaceInner>;
-    'children': LearningResourceRelationshipChildField | null;
     /**
      * Return the best run id for the resource, if it has runs
      */
@@ -1588,7 +1644,6 @@ export interface PodcastResource {
     'resource_type_group': ResourceTypeGroupEnum;
     'format': Array<CourseResourceFormatInner>;
     'pace': Array<CourseResourcePaceInner>;
-    'children': LearningResourceRelationshipChildField | null;
     /**
      * Return the best run id for the resource, if it has runs
      */
@@ -1729,10 +1784,6 @@ export interface Profile {
     'email_optin'?: boolean | null;
     'bio'?: string | null;
     'headline'?: string | null;
-    /**
-     * Custom getter for the username
-     */
-    'username': string;
     /**
      * Custom getter for location text
      */
@@ -1892,7 +1943,6 @@ export interface ProgramResource {
     'resource_type_group': ResourceTypeGroupEnum;
     'format': Array<CourseResourceFormatInner>;
     'pace': Array<CourseResourcePaceInner>;
-    'children': LearningResourceRelationshipChildField | null;
     /**
      * Return the best run id for the resource, if it has runs
      */
@@ -1950,40 +2000,6 @@ export const ProgramResourceResourceTypeEnum = {
 } as const;
 
 export type ProgramResourceResourceTypeEnum = typeof ProgramResourceResourceTypeEnum[keyof typeof ProgramResourceResourceTypeEnum];
-
-
-/**
- * * `PROGRAM_COURSES` - Program Courses * `PROGRAM_PROGRAMS` - Program Programs * `LEARNING_PATH_ITEMS` - Learning Path Items * `PODCAST_EPISODES` - Podcast Episodes * `PLAYLIST_VIDEOS` - Playlist Videos * `COURSE_LEARNING_MATERIALS` - Course Learning Materials
- */
-
-export const RelationTypeEnum = {
-    /**
-    * Program Courses
-    */
-    ProgramCourses: 'PROGRAM_COURSES',
-    /**
-    * Program Programs
-    */
-    ProgramPrograms: 'PROGRAM_PROGRAMS',
-    /**
-    * Learning Path Items
-    */
-    LearningPathItems: 'LEARNING_PATH_ITEMS',
-    /**
-    * Podcast Episodes
-    */
-    PodcastEpisodes: 'PODCAST_EPISODES',
-    /**
-    * Playlist Videos
-    */
-    PlaylistVideos: 'PLAYLIST_VIDEOS',
-    /**
-    * Course Learning Materials
-    */
-    CourseLearningMaterials: 'COURSE_LEARNING_MATERIALS',
-} as const;
-
-export type RelationTypeEnum = typeof RelationTypeEnum[keyof typeof RelationTypeEnum];
 
 
 /**
@@ -2241,6 +2257,7 @@ export interface Video {
     'caption_urls': Array<CaptionUrl>;
     'streaming_url': VideoStreamingUrl | null;
     'cover_image_url': VideoStreamingUrl | null;
+    'license': VideoStreamingUrl | null;
     'duration': string;
 }
 /**
@@ -2264,6 +2281,7 @@ export interface VideoPlaylist {
      * Extract the course number(s) from the parent course, if any
      */
     'parent_course_numbers': Array<string>;
+    'license': VideoStreamingUrl | null;
 }
 /**
  * Serializer for video playlist resources
@@ -2294,7 +2312,6 @@ export interface VideoPlaylistResource {
     'resource_type_group': ResourceTypeGroupEnum;
     'format': Array<CourseResourceFormatInner>;
     'pace': Array<CourseResourcePaceInner>;
-    'children': LearningResourceRelationshipChildField | null;
     /**
      * Return the best run id for the resource, if it has runs
      */
@@ -2383,7 +2400,6 @@ export interface VideoResource {
     'resource_type_group': ResourceTypeGroupEnum;
     'format': Array<CourseResourceFormatInner>;
     'pace': Array<CourseResourcePaceInner>;
-    'children': LearningResourceRelationshipChildField | null;
     /**
      * Return the best run id for the resource, if it has runs
      */
@@ -3907,8 +3923,8 @@ export type NewsEventsSourcesListFeedTypeEnum = typeof NewsEventsSourcesListFeed
 export const ProfilesApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
-         * View for profile
-         * @param {string} user__username 
+         * The requesting user\'s own profile
+         * @param {string} user__username Only the literal \&quot;me\&quot; is accepted.
          * @param {PatchedProfileRequest} [PatchedProfileRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -3943,8 +3959,8 @@ export const ProfilesApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * View for profile
-         * @param {string} user__username 
+         * The requesting user\'s own profile
+         * @param {string} user__username Only the literal \&quot;me\&quot; is accepted.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -3976,8 +3992,8 @@ export const ProfilesApiAxiosParamCreator = function (configuration?: Configurat
             };
         },
         /**
-         * View for profile
-         * @param {string} user__username 
+         * The requesting user\'s own profile
+         * @param {string} user__username Only the literal \&quot;me\&quot; is accepted.
          * @param {ProfileRequest} [ProfileRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -4021,8 +4037,8 @@ export const ProfilesApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = ProfilesApiAxiosParamCreator(configuration)
     return {
         /**
-         * View for profile
-         * @param {string} user__username 
+         * The requesting user\'s own profile
+         * @param {string} user__username Only the literal \&quot;me\&quot; is accepted.
          * @param {PatchedProfileRequest} [PatchedProfileRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -4034,8 +4050,8 @@ export const ProfilesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * View for profile
-         * @param {string} user__username 
+         * The requesting user\'s own profile
+         * @param {string} user__username Only the literal \&quot;me\&quot; is accepted.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
@@ -4046,8 +4062,8 @@ export const ProfilesApiFp = function(configuration?: Configuration) {
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
-         * View for profile
-         * @param {string} user__username 
+         * The requesting user\'s own profile
+         * @param {string} user__username Only the literal \&quot;me\&quot; is accepted.
          * @param {ProfileRequest} [ProfileRequest] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -4068,7 +4084,7 @@ export const ProfilesApiFactory = function (configuration?: Configuration, baseP
     const localVarFp = ProfilesApiFp(configuration)
     return {
         /**
-         * View for profile
+         * The requesting user\'s own profile
          * @param {ProfilesApiProfilesPartialUpdateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -4077,7 +4093,7 @@ export const ProfilesApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.profilesPartialUpdate(requestParameters.user__username, requestParameters.PatchedProfileRequest, options).then((request) => request(axios, basePath));
         },
         /**
-         * View for profile
+         * The requesting user\'s own profile
          * @param {ProfilesApiProfilesRetrieveRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -4086,7 +4102,7 @@ export const ProfilesApiFactory = function (configuration?: Configuration, baseP
             return localVarFp.profilesRetrieve(requestParameters.user__username, options).then((request) => request(axios, basePath));
         },
         /**
-         * View for profile
+         * The requesting user\'s own profile
          * @param {ProfilesApiProfilesUpdateRequest} requestParameters Request parameters.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -4101,6 +4117,9 @@ export const ProfilesApiFactory = function (configuration?: Configuration, baseP
  * Request parameters for profilesPartialUpdate operation in ProfilesApi.
  */
 export interface ProfilesApiProfilesPartialUpdateRequest {
+    /**
+     * Only the literal \&quot;me\&quot; is accepted.
+     */
     readonly user__username: string
 
     readonly PatchedProfileRequest?: PatchedProfileRequest
@@ -4110,6 +4129,9 @@ export interface ProfilesApiProfilesPartialUpdateRequest {
  * Request parameters for profilesRetrieve operation in ProfilesApi.
  */
 export interface ProfilesApiProfilesRetrieveRequest {
+    /**
+     * Only the literal \&quot;me\&quot; is accepted.
+     */
     readonly user__username: string
 }
 
@@ -4117,6 +4139,9 @@ export interface ProfilesApiProfilesRetrieveRequest {
  * Request parameters for profilesUpdate operation in ProfilesApi.
  */
 export interface ProfilesApiProfilesUpdateRequest {
+    /**
+     * Only the literal \&quot;me\&quot; is accepted.
+     */
     readonly user__username: string
 
     readonly ProfileRequest?: ProfileRequest
@@ -4127,7 +4152,7 @@ export interface ProfilesApiProfilesUpdateRequest {
  */
 export class ProfilesApi extends BaseAPI {
     /**
-     * View for profile
+     * The requesting user\'s own profile
      * @param {ProfilesApiProfilesPartialUpdateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -4137,7 +4162,7 @@ export class ProfilesApi extends BaseAPI {
     }
 
     /**
-     * View for profile
+     * The requesting user\'s own profile
      * @param {ProfilesApiProfilesRetrieveRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -4147,7 +4172,7 @@ export class ProfilesApi extends BaseAPI {
     }
 
     /**
-     * View for profile
+     * The requesting user\'s own profile
      * @param {ProfilesApiProfilesUpdateRequest} requestParameters Request parameters.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -5543,6 +5568,8 @@ export const VectorLearningResourcesSearchApiAxiosParamCreator = function (confi
          * @param {boolean | null} [certification] True if the learning resource offers a certificate
          * @param {Array<VectorLearningResourcesSearchRetrieveCertificationTypeEnum>} [certification_type] The type of certificate               * &#x60;micromasters&#x60; - MicroMasters Credential * &#x60;professional&#x60; - Professional Certificate * &#x60;completion&#x60; - Certificate of Completion * &#x60;none&#x60; - No Certificate
          * @param {number | null} [completeness_penalty] Fraction of its own score a resource with completeness 0 gives up, scaled linearly by incompleteness. 0 disables the penalty. Defaults to the server\&#39;s configured weight when omitted.
+         * @param {number | null} [content_keyword_weight] Hybrid search only. RRF weight of the keyword search over content text (0 &#x3D; off). Defaults to the server setting.
+         * @param {number | null} [content_rescore_weight] Hybrid search only. RRF weight of the content chunk rescore (0 &#x3D; off). Defaults to the server setting.
          * @param {Array<string>} [course_feature] The course feature. Possible options are at api/v1/course_features/
          * @param {Array<VectorLearningResourcesSearchRetrieveDeliveryEnum>} [delivery] The delivery options in which the learning resource is offered               * &#x60;online&#x60; - Online * &#x60;hybrid&#x60; - Hybrid * &#x60;in_person&#x60; - In person * &#x60;offline&#x60; - Offline
          * @param {Array<VectorLearningResourcesSearchRetrieveDepartmentEnum>} [department] The department that offers the learning resource               * &#x60;1&#x60; - Civil and Environmental Engineering * &#x60;2&#x60; - Mechanical Engineering * &#x60;3&#x60; - Materials Science and Engineering * &#x60;4&#x60; - Architecture * &#x60;5&#x60; - Chemistry * &#x60;6&#x60; - Electrical Engineering and Computer Science * &#x60;7&#x60; - Biology * &#x60;8&#x60; - Physics * &#x60;9&#x60; - Brain and Cognitive Sciences * &#x60;10&#x60; - Chemical Engineering * &#x60;11&#x60; - Urban Studies and Planning * &#x60;12&#x60; - Earth, Atmospheric, and Planetary Sciences * &#x60;14&#x60; - Economics * &#x60;15&#x60; - Management * &#x60;16&#x60; - Aeronautics and Astronautics * &#x60;17&#x60; - Political Science * &#x60;18&#x60; - Mathematics * &#x60;20&#x60; - Biological Engineering * &#x60;21A&#x60; - Anthropology * &#x60;21G&#x60; - Global Languages * &#x60;21H&#x60; - History * &#x60;21L&#x60; - Literature * &#x60;21M&#x60; - Music * &#x60;21T&#x60; - Theater Arts * &#x60;22&#x60; - Nuclear Science and Engineering * &#x60;24&#x60; - Linguistics and Philosophy * &#x60;CC&#x60; - Concourse * &#x60;CMS-W&#x60; - Comparative Media Studies/Writing * &#x60;EC&#x60; - Edgerton Center * &#x60;ES&#x60; - Experimental Study Group * &#x60;ESD&#x60; - Engineering Systems Division * &#x60;HST&#x60; - Medical Engineering and Science * &#x60;IDS&#x60; - Data, Systems, and Society * &#x60;MAS&#x60; - Media Arts and Sciences * &#x60;PE&#x60; - Athletics, Physical Education and Recreation * &#x60;SP&#x60; - Special Programs * &#x60;STS&#x60; - Science, Technology, and Society * &#x60;WGS&#x60; - Women\&#39;s and Gender Studies
@@ -5572,7 +5599,7 @@ export const VectorLearningResourcesSearchApiAxiosParamCreator = function (confi
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        vectorLearningResourcesSearchRetrieve: async (aggregations?: Array<VectorLearningResourcesSearchRetrieveAggregationsEnum>, certification?: boolean | null, certification_type?: Array<VectorLearningResourcesSearchRetrieveCertificationTypeEnum>, completeness_penalty?: number | null, course_feature?: Array<string>, delivery?: Array<VectorLearningResourcesSearchRetrieveDeliveryEnum>, department?: Array<VectorLearningResourcesSearchRetrieveDepartmentEnum>, free?: boolean | null, hybrid_search?: boolean, level?: Array<VectorLearningResourcesSearchRetrieveLevelEnum>, limit?: number, ocw_topic?: Array<string>, offered_by?: Array<VectorLearningResourcesSearchRetrieveOfferedByEnum>, offset?: number, platform?: Array<VectorLearningResourcesSearchRetrievePlatformEnum>, professional?: boolean | null, program_boost?: number | null, q?: string, readable_id?: string, resource_category?: Array<string>, resource_type?: Array<VectorLearningResourcesSearchRetrieveResourceTypeEnum>, resource_type_group?: Array<VectorLearningResourcesSearchRetrieveResourceTypeGroupEnum>, score_cutoff?: number, score_cutoff_ratio?: number | null, sortby?: VectorLearningResourcesSearchRetrieveSortbyEnum, staleness_horizon_years?: number | null, staleness_penalty?: number | null, title__isnull?: boolean | null, topic?: Array<string>, url__isnull?: boolean | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        vectorLearningResourcesSearchRetrieve: async (aggregations?: Array<VectorLearningResourcesSearchRetrieveAggregationsEnum>, certification?: boolean | null, certification_type?: Array<VectorLearningResourcesSearchRetrieveCertificationTypeEnum>, completeness_penalty?: number | null, content_keyword_weight?: number | null, content_rescore_weight?: number | null, course_feature?: Array<string>, delivery?: Array<VectorLearningResourcesSearchRetrieveDeliveryEnum>, department?: Array<VectorLearningResourcesSearchRetrieveDepartmentEnum>, free?: boolean | null, hybrid_search?: boolean, level?: Array<VectorLearningResourcesSearchRetrieveLevelEnum>, limit?: number, ocw_topic?: Array<string>, offered_by?: Array<VectorLearningResourcesSearchRetrieveOfferedByEnum>, offset?: number, platform?: Array<VectorLearningResourcesSearchRetrievePlatformEnum>, professional?: boolean | null, program_boost?: number | null, q?: string, readable_id?: string, resource_category?: Array<string>, resource_type?: Array<VectorLearningResourcesSearchRetrieveResourceTypeEnum>, resource_type_group?: Array<VectorLearningResourcesSearchRetrieveResourceTypeGroupEnum>, score_cutoff?: number, score_cutoff_ratio?: number | null, sortby?: VectorLearningResourcesSearchRetrieveSortbyEnum, staleness_horizon_years?: number | null, staleness_penalty?: number | null, title__isnull?: boolean | null, topic?: Array<string>, url__isnull?: boolean | null, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/v0/vector_learning_resources_search/`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -5599,6 +5626,14 @@ export const VectorLearningResourcesSearchApiAxiosParamCreator = function (confi
 
             if (completeness_penalty !== undefined) {
                 localVarQueryParameter['completeness_penalty'] = completeness_penalty;
+            }
+
+            if (content_keyword_weight !== undefined) {
+                localVarQueryParameter['content_keyword_weight'] = content_keyword_weight;
+            }
+
+            if (content_rescore_weight !== undefined) {
+                localVarQueryParameter['content_rescore_weight'] = content_rescore_weight;
             }
 
             if (course_feature) {
@@ -5732,6 +5767,8 @@ export const VectorLearningResourcesSearchApiFp = function(configuration?: Confi
          * @param {boolean | null} [certification] True if the learning resource offers a certificate
          * @param {Array<VectorLearningResourcesSearchRetrieveCertificationTypeEnum>} [certification_type] The type of certificate               * &#x60;micromasters&#x60; - MicroMasters Credential * &#x60;professional&#x60; - Professional Certificate * &#x60;completion&#x60; - Certificate of Completion * &#x60;none&#x60; - No Certificate
          * @param {number | null} [completeness_penalty] Fraction of its own score a resource with completeness 0 gives up, scaled linearly by incompleteness. 0 disables the penalty. Defaults to the server\&#39;s configured weight when omitted.
+         * @param {number | null} [content_keyword_weight] Hybrid search only. RRF weight of the keyword search over content text (0 &#x3D; off). Defaults to the server setting.
+         * @param {number | null} [content_rescore_weight] Hybrid search only. RRF weight of the content chunk rescore (0 &#x3D; off). Defaults to the server setting.
          * @param {Array<string>} [course_feature] The course feature. Possible options are at api/v1/course_features/
          * @param {Array<VectorLearningResourcesSearchRetrieveDeliveryEnum>} [delivery] The delivery options in which the learning resource is offered               * &#x60;online&#x60; - Online * &#x60;hybrid&#x60; - Hybrid * &#x60;in_person&#x60; - In person * &#x60;offline&#x60; - Offline
          * @param {Array<VectorLearningResourcesSearchRetrieveDepartmentEnum>} [department] The department that offers the learning resource               * &#x60;1&#x60; - Civil and Environmental Engineering * &#x60;2&#x60; - Mechanical Engineering * &#x60;3&#x60; - Materials Science and Engineering * &#x60;4&#x60; - Architecture * &#x60;5&#x60; - Chemistry * &#x60;6&#x60; - Electrical Engineering and Computer Science * &#x60;7&#x60; - Biology * &#x60;8&#x60; - Physics * &#x60;9&#x60; - Brain and Cognitive Sciences * &#x60;10&#x60; - Chemical Engineering * &#x60;11&#x60; - Urban Studies and Planning * &#x60;12&#x60; - Earth, Atmospheric, and Planetary Sciences * &#x60;14&#x60; - Economics * &#x60;15&#x60; - Management * &#x60;16&#x60; - Aeronautics and Astronautics * &#x60;17&#x60; - Political Science * &#x60;18&#x60; - Mathematics * &#x60;20&#x60; - Biological Engineering * &#x60;21A&#x60; - Anthropology * &#x60;21G&#x60; - Global Languages * &#x60;21H&#x60; - History * &#x60;21L&#x60; - Literature * &#x60;21M&#x60; - Music * &#x60;21T&#x60; - Theater Arts * &#x60;22&#x60; - Nuclear Science and Engineering * &#x60;24&#x60; - Linguistics and Philosophy * &#x60;CC&#x60; - Concourse * &#x60;CMS-W&#x60; - Comparative Media Studies/Writing * &#x60;EC&#x60; - Edgerton Center * &#x60;ES&#x60; - Experimental Study Group * &#x60;ESD&#x60; - Engineering Systems Division * &#x60;HST&#x60; - Medical Engineering and Science * &#x60;IDS&#x60; - Data, Systems, and Society * &#x60;MAS&#x60; - Media Arts and Sciences * &#x60;PE&#x60; - Athletics, Physical Education and Recreation * &#x60;SP&#x60; - Special Programs * &#x60;STS&#x60; - Science, Technology, and Society * &#x60;WGS&#x60; - Women\&#39;s and Gender Studies
@@ -5761,8 +5798,8 @@ export const VectorLearningResourcesSearchApiFp = function(configuration?: Confi
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async vectorLearningResourcesSearchRetrieve(aggregations?: Array<VectorLearningResourcesSearchRetrieveAggregationsEnum>, certification?: boolean | null, certification_type?: Array<VectorLearningResourcesSearchRetrieveCertificationTypeEnum>, completeness_penalty?: number | null, course_feature?: Array<string>, delivery?: Array<VectorLearningResourcesSearchRetrieveDeliveryEnum>, department?: Array<VectorLearningResourcesSearchRetrieveDepartmentEnum>, free?: boolean | null, hybrid_search?: boolean, level?: Array<VectorLearningResourcesSearchRetrieveLevelEnum>, limit?: number, ocw_topic?: Array<string>, offered_by?: Array<VectorLearningResourcesSearchRetrieveOfferedByEnum>, offset?: number, platform?: Array<VectorLearningResourcesSearchRetrievePlatformEnum>, professional?: boolean | null, program_boost?: number | null, q?: string, readable_id?: string, resource_category?: Array<string>, resource_type?: Array<VectorLearningResourcesSearchRetrieveResourceTypeEnum>, resource_type_group?: Array<VectorLearningResourcesSearchRetrieveResourceTypeGroupEnum>, score_cutoff?: number, score_cutoff_ratio?: number | null, sortby?: VectorLearningResourcesSearchRetrieveSortbyEnum, staleness_horizon_years?: number | null, staleness_penalty?: number | null, title__isnull?: boolean | null, topic?: Array<string>, url__isnull?: boolean | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LearningResourcesVectorSearchResponse>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.vectorLearningResourcesSearchRetrieve(aggregations, certification, certification_type, completeness_penalty, course_feature, delivery, department, free, hybrid_search, level, limit, ocw_topic, offered_by, offset, platform, professional, program_boost, q, readable_id, resource_category, resource_type, resource_type_group, score_cutoff, score_cutoff_ratio, sortby, staleness_horizon_years, staleness_penalty, title__isnull, topic, url__isnull, options);
+        async vectorLearningResourcesSearchRetrieve(aggregations?: Array<VectorLearningResourcesSearchRetrieveAggregationsEnum>, certification?: boolean | null, certification_type?: Array<VectorLearningResourcesSearchRetrieveCertificationTypeEnum>, completeness_penalty?: number | null, content_keyword_weight?: number | null, content_rescore_weight?: number | null, course_feature?: Array<string>, delivery?: Array<VectorLearningResourcesSearchRetrieveDeliveryEnum>, department?: Array<VectorLearningResourcesSearchRetrieveDepartmentEnum>, free?: boolean | null, hybrid_search?: boolean, level?: Array<VectorLearningResourcesSearchRetrieveLevelEnum>, limit?: number, ocw_topic?: Array<string>, offered_by?: Array<VectorLearningResourcesSearchRetrieveOfferedByEnum>, offset?: number, platform?: Array<VectorLearningResourcesSearchRetrievePlatformEnum>, professional?: boolean | null, program_boost?: number | null, q?: string, readable_id?: string, resource_category?: Array<string>, resource_type?: Array<VectorLearningResourcesSearchRetrieveResourceTypeEnum>, resource_type_group?: Array<VectorLearningResourcesSearchRetrieveResourceTypeGroupEnum>, score_cutoff?: number, score_cutoff_ratio?: number | null, sortby?: VectorLearningResourcesSearchRetrieveSortbyEnum, staleness_horizon_years?: number | null, staleness_penalty?: number | null, title__isnull?: boolean | null, topic?: Array<string>, url__isnull?: boolean | null, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LearningResourcesVectorSearchResponse>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.vectorLearningResourcesSearchRetrieve(aggregations, certification, certification_type, completeness_penalty, content_keyword_weight, content_rescore_weight, course_feature, delivery, department, free, hybrid_search, level, limit, ocw_topic, offered_by, offset, platform, professional, program_boost, q, readable_id, resource_category, resource_type, resource_type_group, score_cutoff, score_cutoff_ratio, sortby, staleness_horizon_years, staleness_penalty, title__isnull, topic, url__isnull, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['VectorLearningResourcesSearchApi.vectorLearningResourcesSearchRetrieve']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -5784,7 +5821,7 @@ export const VectorLearningResourcesSearchApiFactory = function (configuration?:
          * @throws {RequiredError}
          */
         vectorLearningResourcesSearchRetrieve(requestParameters: VectorLearningResourcesSearchApiVectorLearningResourcesSearchRetrieveRequest = {}, options?: RawAxiosRequestConfig): AxiosPromise<LearningResourcesVectorSearchResponse> {
-            return localVarFp.vectorLearningResourcesSearchRetrieve(requestParameters.aggregations, requestParameters.certification, requestParameters.certification_type, requestParameters.completeness_penalty, requestParameters.course_feature, requestParameters.delivery, requestParameters.department, requestParameters.free, requestParameters.hybrid_search, requestParameters.level, requestParameters.limit, requestParameters.ocw_topic, requestParameters.offered_by, requestParameters.offset, requestParameters.platform, requestParameters.professional, requestParameters.program_boost, requestParameters.q, requestParameters.readable_id, requestParameters.resource_category, requestParameters.resource_type, requestParameters.resource_type_group, requestParameters.score_cutoff, requestParameters.score_cutoff_ratio, requestParameters.sortby, requestParameters.staleness_horizon_years, requestParameters.staleness_penalty, requestParameters.title__isnull, requestParameters.topic, requestParameters.url__isnull, options).then((request) => request(axios, basePath));
+            return localVarFp.vectorLearningResourcesSearchRetrieve(requestParameters.aggregations, requestParameters.certification, requestParameters.certification_type, requestParameters.completeness_penalty, requestParameters.content_keyword_weight, requestParameters.content_rescore_weight, requestParameters.course_feature, requestParameters.delivery, requestParameters.department, requestParameters.free, requestParameters.hybrid_search, requestParameters.level, requestParameters.limit, requestParameters.ocw_topic, requestParameters.offered_by, requestParameters.offset, requestParameters.platform, requestParameters.professional, requestParameters.program_boost, requestParameters.q, requestParameters.readable_id, requestParameters.resource_category, requestParameters.resource_type, requestParameters.resource_type_group, requestParameters.score_cutoff, requestParameters.score_cutoff_ratio, requestParameters.sortby, requestParameters.staleness_horizon_years, requestParameters.staleness_penalty, requestParameters.title__isnull, requestParameters.topic, requestParameters.url__isnull, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -5812,6 +5849,16 @@ export interface VectorLearningResourcesSearchApiVectorLearningResourcesSearchRe
      * Fraction of its own score a resource with completeness 0 gives up, scaled linearly by incompleteness. 0 disables the penalty. Defaults to the server\&#39;s configured weight when omitted.
      */
     readonly completeness_penalty?: number | null
+
+    /**
+     * Hybrid search only. RRF weight of the keyword search over content text (0 &#x3D; off). Defaults to the server setting.
+     */
+    readonly content_keyword_weight?: number | null
+
+    /**
+     * Hybrid search only. RRF weight of the content chunk rescore (0 &#x3D; off). Defaults to the server setting.
+     */
+    readonly content_rescore_weight?: number | null
 
     /**
      * The course feature. Possible options are at api/v1/course_features/
@@ -5947,7 +5994,7 @@ export class VectorLearningResourcesSearchApi extends BaseAPI {
      * @throws {RequiredError}
      */
     public vectorLearningResourcesSearchRetrieve(requestParameters: VectorLearningResourcesSearchApiVectorLearningResourcesSearchRetrieveRequest = {}, options?: RawAxiosRequestConfig) {
-        return VectorLearningResourcesSearchApiFp(this.configuration).vectorLearningResourcesSearchRetrieve(requestParameters.aggregations, requestParameters.certification, requestParameters.certification_type, requestParameters.completeness_penalty, requestParameters.course_feature, requestParameters.delivery, requestParameters.department, requestParameters.free, requestParameters.hybrid_search, requestParameters.level, requestParameters.limit, requestParameters.ocw_topic, requestParameters.offered_by, requestParameters.offset, requestParameters.platform, requestParameters.professional, requestParameters.program_boost, requestParameters.q, requestParameters.readable_id, requestParameters.resource_category, requestParameters.resource_type, requestParameters.resource_type_group, requestParameters.score_cutoff, requestParameters.score_cutoff_ratio, requestParameters.sortby, requestParameters.staleness_horizon_years, requestParameters.staleness_penalty, requestParameters.title__isnull, requestParameters.topic, requestParameters.url__isnull, options).then((request) => request(this.axios, this.basePath));
+        return VectorLearningResourcesSearchApiFp(this.configuration).vectorLearningResourcesSearchRetrieve(requestParameters.aggregations, requestParameters.certification, requestParameters.certification_type, requestParameters.completeness_penalty, requestParameters.content_keyword_weight, requestParameters.content_rescore_weight, requestParameters.course_feature, requestParameters.delivery, requestParameters.department, requestParameters.free, requestParameters.hybrid_search, requestParameters.level, requestParameters.limit, requestParameters.ocw_topic, requestParameters.offered_by, requestParameters.offset, requestParameters.platform, requestParameters.professional, requestParameters.program_boost, requestParameters.q, requestParameters.readable_id, requestParameters.resource_category, requestParameters.resource_type, requestParameters.resource_type_group, requestParameters.score_cutoff, requestParameters.score_cutoff_ratio, requestParameters.sortby, requestParameters.staleness_horizon_years, requestParameters.staleness_penalty, requestParameters.title__isnull, requestParameters.topic, requestParameters.url__isnull, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

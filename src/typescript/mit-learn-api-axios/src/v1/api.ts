@@ -323,7 +323,6 @@ export interface CourseResource {
     'resource_type_group': ResourceTypeGroupEnum;
     'format': Array<CourseResourceFormatInner>;
     'pace': Array<CourseResourcePaceInner>;
-    'children': LearningResourceRelationshipChildField | null;
     /**
      * Return the best run id for the resource, if it has runs
      */
@@ -687,7 +686,6 @@ export interface DocumentResource {
     'resource_type_group': ResourceTypeGroupEnum;
     'format': Array<CourseResourceFormatInner>;
     'pace': Array<CourseResourcePaceInner>;
-    'children': LearningResourceRelationshipChildField | null;
     /**
      * Return the best run id for the resource, if it has runs
      */
@@ -1110,7 +1108,6 @@ export interface LearningPathResource {
     'resource_type_group': ResourceTypeGroupEnum;
     'format': Array<CourseResourceFormatInner>;
     'pace': Array<CourseResourcePaceInner>;
-    'children': LearningResourceRelationshipChildField | null;
     /**
      * Return the best run id for the resource, if it has runs
      */
@@ -1478,18 +1475,6 @@ export interface LearningResourceRelationship {
     'relation_type'?: RelationTypeEnum;
     'parent': number;
     'child': number;
-}
-
-
-/**
- * Serializer field for the LearningResourceRelationship model that uses the LearningResourceSerializer to serialize the child resources
- */
-export interface LearningResourceRelationshipChildField {
-    'child': number;
-    'position'?: number;
-    'relation_type'?: RelationTypeEnum;
-    'title': string;
-    'readable_id': string;
 }
 
 
@@ -2483,7 +2468,6 @@ export interface PodcastEpisodeResource {
     'resource_type_group': ResourceTypeGroupEnum;
     'format': Array<CourseResourceFormatInner>;
     'pace': Array<CourseResourcePaceInner>;
-    'children': LearningResourceRelationshipChildField | null;
     /**
      * Return the best run id for the resource, if it has runs
      */
@@ -2623,7 +2607,6 @@ export interface PodcastResource {
     'resource_type_group': ResourceTypeGroupEnum;
     'format': Array<CourseResourceFormatInner>;
     'pace': Array<CourseResourcePaceInner>;
-    'children': LearningResourceRelationshipChildField | null;
     /**
      * Return the best run id for the resource, if it has runs
      */
@@ -2847,7 +2830,6 @@ export interface ProgramResource {
     'resource_type_group': ResourceTypeGroupEnum;
     'format': Array<CourseResourceFormatInner>;
     'pace': Array<CourseResourcePaceInner>;
-    'children': LearningResourceRelationshipChildField | null;
     /**
      * Return the best run id for the resource, if it has runs
      */
@@ -3439,6 +3421,7 @@ export interface Video {
     'caption_urls': Array<CaptionUrl>;
     'streaming_url': VideoStreamingUrl | null;
     'cover_image_url': VideoStreamingUrl | null;
+    'license': VideoStreamingUrl | null;
     'duration': string;
 }
 /**
@@ -3469,6 +3452,7 @@ export interface VideoPlaylist {
      * Extract the course number(s) from the parent course, if any
      */
     'parent_course_numbers': Array<string>;
+    'license': VideoStreamingUrl | null;
 }
 /**
  * Serializer for the VideoPlaylist model
@@ -3505,7 +3489,6 @@ export interface VideoPlaylistResource {
     'resource_type_group': ResourceTypeGroupEnum;
     'format': Array<CourseResourceFormatInner>;
     'pace': Array<CourseResourcePaceInner>;
-    'children': LearningResourceRelationshipChildField | null;
     /**
      * Return the best run id for the resource, if it has runs
      */
@@ -3635,7 +3618,6 @@ export interface VideoResource {
     'resource_type_group': ResourceTypeGroupEnum;
     'format': Array<CourseResourceFormatInner>;
     'pace': Array<CourseResourcePaceInner>;
-    'children': LearningResourceRelationshipChildField | null;
     /**
      * Return the best run id for the resource, if it has runs
      */
